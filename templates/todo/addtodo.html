@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block title %} Add Todo {% endblock %}
+
+
+{% block content %}
+<div class="mt-5">
+<h1>Add Todo</h1>
+{% if error_message %}
+<div class="alert alert-danger" role="alert">
+  {{error_message}}
+</div>
+{% endif %}
+
+{% if success %}
+<div class="alert alert-success" role="alert">
+  {{success}}
+</div>
+{% endif %}
+
+<form class="mt-5" method="post">
+    {% csrf_token %}
+  <div class="form-group">
+    <label for="title">Title</label>
+    <input type="text" class="form-control" name="title" id="title" placeholder="Enter Title">
+  </div>
+  <div class="form-group mt-2">
+    <label for="todomsg">What todo?</label>
+    <textarea class="form-control" id="todomsg" rows="3" name="msg"></textarea>
+  </div>
+  <button type="submit" class="btn btn-primary mt-2">Add Todo</button>
+</form>
+</div>
+{% endblock %}
